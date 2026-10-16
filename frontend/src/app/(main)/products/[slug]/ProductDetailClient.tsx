@@ -141,26 +141,33 @@ const ProductDetailClient = ({ slug }: { slug: string }) => {
                         onMouseLeave={() => setShowZoom(false)}
                         onMouseMove={handleMouseMove}
                     >
-                        {/* Original Image */}
-                        <Image
-                            src={resolveUrl(currentImage?.url) || "/01-NYE.jpg"}
-                            alt={currentImage?.altText || singleProduct.modelName}
-                            fill
-                            className="object-cover"
-                        />
+                        {currentImage?.url ? (
+                            <>
+                                {/* Original Image */}
+                                <Image
+                                    src={resolveUrl(currentImage.url)}
+                                    alt={currentImage.altText || singleProduct.modelName}
+                                    fill
+                                    className="object-cover"
+                                />
 
-                        {/* Zoom Layer */}
-                        {showZoom && (
-                            <div
-                                className="absolute inset-0 pointer-events-none z-10 transition-opacity duration-150"
-                                style={{
-                                    backgroundImage: `url(${resolveUrl(currentImage?.url) || "/01-NYE.jpg"})`,
-                                    backgroundPosition: `${position.x}% ${position.y}%`,
-                                    backgroundSize: "250%",
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundColor: "bg-red-500"
-                                }}
-                            />
+                                {/* Zoom Layer */}
+                                {showZoom && (
+                                    <div
+                                        className="absolute inset-0 pointer-events-none z-10 transition-opacity duration-150"
+                                        style={{
+                                            backgroundImage: `url(${resolveUrl(currentImage.url)})`,
+                                            backgroundPosition: `${position.x}% ${position.y}%`,
+                                            backgroundSize: "250%",
+                                            backgroundRepeat: "no-repeat",
+                                        }}
+                                    />
+                                )}
+                            </>
+                        ) : (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <p className="text-gray-500 text-sm font-medium tracking-wide">Image coming soon</p>
+                            </div>
                         )}
                     </div>
 

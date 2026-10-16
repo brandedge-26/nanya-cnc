@@ -80,12 +80,14 @@ export const useAuthStore = create<AuthState>((set) => ({
 
 
     // check auth acction
+    // Runs silently on every page load (even for visitors who never logged in),
+    // so it must never surface a toast — an expired token or a flaky network
+    // on a random anonymous visit is normal, not an error the user caused.
     checkAuth: async (): Promise<void> => {
 
         set({ isCheckingAuth: true });
 
         try {
-
 
             const token = localStorage.getItem("accessToken");
 
@@ -105,8 +107,14 @@ export const useAuthStore = create<AuthState>((set) => ({
 
         } catch (err: unknown) {
 
-            const msg = handleError(err);
-            toast.error(msg);
+            // Token was rejected by the server (expired/invalid) — drop it so
+            // we don't keep retrying a dead token on every future page load.
+            const error = err as AxiosError;
+            if (error.response?.status === 401 || error.response?.status === 403) {
+                localStorage.removeItem("accessToken");
+            }
+
+            set({ user: null, isAuthenticated: false });
 
         } finally {
             set({ isCheckingAuth: false });

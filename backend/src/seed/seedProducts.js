@@ -21,7 +21,6 @@ const allProducts = [
         description: "The NANO-X8 is a compact yet powerful 3-axis vertical machining center designed for high-precision operations. Featuring a direct-driven spindle at 12,000 RPM with BT-40 taper, roller linear guideways on all axes, and a 24-tool arm-type ATC with 1.8 sec tool change. Ideal for mold making, die work, and precision parts manufacturing.",
         images: [
             { url: "/machines/nano-x8.jpeg", altText: "NANO-X8 Front View", isPrimary: true },
-            { url: "/machines/nano-x8-second-variant.jpeg", altText: "NANO-X8 Variant View" },
         ],
         specifications: [
             {
@@ -126,7 +125,9 @@ const allProducts = [
         subCategory: "ECO-LINE 3 Axis Machines",
         tagline: "Eco-Line Large-Table 3 Axis Vertical Machining Center",
         description: "The NANO-X10 offers a larger work envelope with 1020mm X-axis travel and 1200x600mm table size. Direct-driven spindle at 12,000 RPM with BT-40 taper, roller linear guideways, and 24-tool ATC. Perfect for larger workpieces requiring precision machining.",
-        images: [],
+        images: [
+            { url: "/machines/nano-x10-new.jpeg", altText: "NANO-X10 Front View", isPrimary: true },
+        ],
         specifications: [
             {
                 groupName: "Travel",
