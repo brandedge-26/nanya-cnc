@@ -62,6 +62,13 @@ try {
   } else {
     console.log(`Admin account ${DEFAULT_ADMIN_EMAIL} already exists — left its password untouched.`);
   }
+
+  await db.collection("access_requests").createIndexes([
+    { key: { createdAt: -1 } },
+    { key: { status: 1, createdAt: -1 } },
+    { key: { email: 1, createdAt: -1 } },
+  ]);
+  console.log("Ensured indexes on access_requests.");
 } finally {
   await client.close();
 }

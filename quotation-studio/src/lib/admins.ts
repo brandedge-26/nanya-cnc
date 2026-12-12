@@ -22,3 +22,10 @@ export async function updateAdminPassword(email: string, passwordHash: string): 
   const col = db.collection<AdminDoc>(COLLECTION);
   await col.updateOne({ email: normalizeEmail(email) }, { $set: { passwordHash } });
 }
+
+export async function listAdminEmails(): Promise<string[]> {
+  const db = await getDb();
+  const col = db.collection<AdminDoc>(COLLECTION);
+  const admins = await col.find({}, { projection: { email: 1 } }).toArray();
+  return admins.map((a) => a.email);
+}

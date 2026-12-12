@@ -36,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href="/theme-overrides.css" />
         <link rel="stylesheet" href="/pages.css" />
         <link rel="stylesheet" href="/onboarding.css" />
+        <link rel="stylesheet" href="/access-gate.css" />
 
         {children}
         <ServiceWorkerRegister />

@@ -1,0 +1,242 @@
+/* Full-screen access request gate shown to any visitor who hasn't been
+   approved yet. Reuses the site's dark theme tokens from styles.css. */
+
+.access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 40%, #1a1c1d, #0a0b0c 75%);
+}
+
+.access-gate-card {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(140deg, #1c1e1f, #141516);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  padding: 44px 36px 38px;
+  animation: access-gate-rise 0.5s ease both;
+}
+
+.access-gate-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.access-gate-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--orange-light);
+  margin-bottom: 10px;
+}
+
+.access-gate-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.access-gate-card h1 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  margin: 0;
+}
+
+.access-gate-subtitle {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 10px 0 8px;
+  max-width: 340px;
+}
+
+.access-gate-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.access-gate-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+}
+
+.access-gate-field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+}
+
+.access-gate-field input,
+.access-gate-field select {
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.access-gate-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393979b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 38px;
+}
+
+.access-gate-field select:invalid {
+  color: var(--muted);
+}
+
+.access-gate-field input:focus-visible,
+.access-gate-field select:focus-visible {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #ff6b2222;
+}
+
+.access-gate-error {
+  margin: -6px 0 0;
+  font-size: 12px;
+  color: #ff8b6a;
+  text-align: left;
+}
+
+.access-gate-button {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #1a1407;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.access-gate-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(255, 107, 34, 0.25);
+}
+
+.access-gate-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- Pending state: waiting icon + 24-hour note box ---- */
+
+.access-gate-wait-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 6px;
+}
+
+.access-gate-wait-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--orange-light);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.access-gate-wait-face {
+  stroke: var(--line);
+}
+
+.access-gate-wait-hand {
+  transform-origin: 24px 24px;
+  animation: access-gate-tick 2.4s linear infinite;
+}
+
+.access-gate-wait-hand-fixed {
+  opacity: 0.6;
+}
+
+.access-gate-note {
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid #ff6b2233;
+  border-left: 3px solid var(--orange);
+  border-radius: 10px;
+  background: #ff6b2210;
+  text-align: left;
+}
+
+.access-gate-note p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.access-gate-note p + p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.access-gate-note strong {
+  color: var(--text);
+}
+
+@keyframes access-gate-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes access-gate-tick {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-gate-card,
+  .access-gate-button,
+  .access-gate-wait-hand {
+    animation: none !important;
+    transition: none !important;
+  }
+}
