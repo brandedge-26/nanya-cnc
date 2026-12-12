@@ -607,6 +607,15 @@ const Header = () => {
 
                             <Link href="/finance" className={`hover:text-(--primary) cursor-pointer ${pathname.startsWith("/finance") ? "text-orange-500" : ""}`}>Finance</Link>
 
+                            <a
+                                href="https://quotation.nye-cnc.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-(--primary) cursor-pointer whitespace-nowrap"
+                            >
+                                Quotation Studio
+                            </a>
+
                         </nav>
 
 
@@ -770,6 +779,15 @@ const Header = () => {
 
                         <Link href="/blogs" className="cursor-pointer">Blogs</Link>
                         <Link href="/finance" className="cursor-pointer">Finance</Link>
+                        <a
+                            href="https://quotation.nye-cnc.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="cursor-pointer"
+                            onClick={() => setMenuOpen(false)}
+                        >
+                            Quotation Studio
+                        </a>
 
 
                         {/* In mobile menu if user do note show login */}

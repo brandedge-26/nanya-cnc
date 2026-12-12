@@ -49,7 +49,7 @@ export default function AdminSidebar({ pendingCount }: { pendingCount: number })
             className={`admin-sidebar-link${pathname === item.href ? " is-active" : ""}`}
           >
             {item.icon}
-            <span>{item.label}</span>
+            <span className="admin-sidebar-label">{item.label}</span>
             {item.href === "/admin/access-panel" && pendingCount > 0 && (
               <span className="admin-sidebar-badge">{pendingCount}</span>
             )}
