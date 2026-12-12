@@ -1,0 +1,292 @@
+/* Custom header tweaks on top of the vendored Studio 03 theme. */
+
+.header {
+  justify-content: space-between;
+  background: transparent;
+  border-bottom: none;
+  height: auto;
+  padding: 12px 24px;
+  position: static;
+}
+
+.header .header-right {
+  display: none;
+}
+
+.header .brand {
+  min-width: 0;
+}
+
+.header .brand img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.topnav,
+.header .topnav {
+  display: flex;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  height: auto;
+}
+
+.topnav > a,
+.topnav > button {
+  padding: 7px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.topnav > a.active {
+  background: var(--orange);
+  color: #1a1407;
+  font-weight: 700;
+}
+
+.topnav .active:after {
+  display: none;
+}
+
+.topnav .active .studio-edition {
+  border-color: rgba(0, 0, 0, 0.35);
+  color: inherit;
+  background: transparent;
+}
+
+.topnav .nav-dot {
+  display: none;
+}
+
+.topnav .studio-edition {
+  display: none;
+}
+
+/* ---- Mobile: the nav pill is a horizontal tab strip — when the tabs don't
+   all fit, let the strip scroll horizontally instead of shrinking text. ---- */
+
+@media (max-width: 520px) {
+  .header {
+    padding: 12px 14px;
+  }
+
+  .header .brand img {
+    height: 44px;
+  }
+
+  .topnav {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent);
+    mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent);
+  }
+
+  .topnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topnav > a,
+  .topnav > button {
+    flex: none;
+  }
+}
+
+/* ---- Quotation stepper: force the horizontal card row, in-flow above the
+   3D explorer, instead of the vendored fixed vertical sidebar. ---- */
+
+.stepper {
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  flex-direction: row;
+  gap: 12px;
+  border: 0;
+  background: none;
+  margin: 0 0 24px;
+  overflow: visible;
+  z-index: auto;
+}
+
+.stepper:before {
+  display: none;
+}
+
+.step {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 13px;
+  min-height: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(140deg, #1a1c1d, #141516);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.step:not(:disabled):hover {
+  border-color: #3a3d3f;
+  transform: translateY(-2px);
+  background: linear-gradient(140deg, #1a1c1d, #141516);
+}
+
+.step .step-number {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.step .step-number svg {
+  width: 13px;
+}
+
+.step strong {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: none;
+}
+
+.step small {
+  display: block;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.step .step-arrow {
+  display: block;
+  margin-left: auto;
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.step.current {
+  border-color: var(--orange);
+  background: linear-gradient(140deg, #ff6b2214, #161819);
+}
+
+.step.current:before {
+  display: none;
+}
+
+.step.done {
+  border-color: #503a2c;
+}
+
+/* ---- Workspace: now that the stepper sits in-flow (not a fixed sidebar),
+   drop the leftover left gutter that used to reserve room for it. ---- */
+
+.workspace {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ---- Fix: the vendored theme has an unscoped `.card-check{background:...}`
+   rule that paints every machine/accessory card's check badge solid orange
+   even when it isn't selected. Reset it; the correctly-scoped
+   `.selected .card-check` rule (higher specificity) still fills it in when
+   a card really is selected. ---- */
+
+.card-check {
+  background: transparent;
+  border-color: #4a4e51;
+}
+
+/* ---- Fix: on mobile the fixed bottom summary bar covers the last row of
+   cards / the page footer because nothing reserves space for it. ---- */
+
+@media (max-width: 920px) {
+  .workspace:not(.page-simple) {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---- Fix: selecting an accessory (or any state change) re-renders the
+   whole step panel from scratch, which replays its "enter" animation every
+   single click and reads as a blink/flash. Drop it. ---- */
+
+.main-column > section,
+.section-panel {
+  animation: none;
+}
+
+/* ---- "Standard price" label above the machine card's base price, so it
+   reads clearly as the machine-only price before accessories. ---- */
+
+.card-price-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9592;
+}
+
+.card-price-label + .card-price {
+  margin-top: 2px;
+}
+
+/* ---- Review step (04): "Download PDF" and "Print PDF" sit side by side
+   as the primary action, instead of one button that hides the second
+   behind it. Both already live inside .summary / .mobile-bar, which the
+   vendor print stylesheet hides, so neither prints itself. ---- */
+
+.review-cta-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 21px;
+}
+
+.review-cta-group .primary-button,
+.review-cta-group .secondary-button {
+  flex: 1;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.review-cta-group .secondary-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* The vendor stylesheet hides .desktop-cta buttons below 921px (mobile
+   uses .mobile-bar instead) via `.summary .desktop-cta{display:none}`. That
+   rule and ours above share specificity, and ours loads later, so without
+   this it would win the tie and leave the desktop buttons visible on
+   mobile too, duplicating the UI. Re-hide the whole group there. ---- */
+
+@media (max-width: 920px) {
+  .review-cta-group {
+    display: none;
+  }
+}
+
+.mobile-cta-group {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.mobile-cta-group .primary-button {
+  width: auto;
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+}

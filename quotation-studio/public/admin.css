@@ -1,0 +1,457 @@
+/* Admin section — internal tool styling. Reuses the site's dark theme
+   tokens (--bg, --panel, --orange, --text, --muted, --line from styles.css)
+   but keeps its own simple shell, separate from the public marketing site. */
+
+.admin-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-brand img {
+  height: 30px;
+  width: auto;
+}
+
+.admin-brand span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.admin-brand span small {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
+
+.admin-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-session-email {
+  font-size: 12px;
+  color: var(--text);
+  padding-right: 4px;
+  border-right: 1px solid var(--line);
+  margin-right: 2px;
+}
+
+.admin-topbar-links a,
+.admin-topbar-links .admin-logout-button {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-topbar-links a:hover,
+.admin-topbar-links .admin-logout-button:hover {
+  color: var(--text);
+}
+
+.admin-content {
+  flex: 1;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.admin-heading {
+  margin-bottom: 24px;
+}
+
+.admin-heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.admin-heading p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.admin-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  margin-bottom: 28px;
+  border: 1px solid #66503f;
+  border-radius: 8px;
+  background: #ff6b2208;
+  color: #d6ba9f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.admin-stat-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(140deg, #1a1c1d, #141516);
+  padding: 18px 20px;
+}
+
+.admin-stat-card span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.admin-stat-card strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.admin-pill {
+  display: inline-flex;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.admin-pill.is-compact {
+  border-color: var(--orange);
+  color: var(--orange-light);
+  background: #ff6b2212;
+}
+
+.admin-breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.admin-breadcrumb a {
+  color: var(--orange-light);
+}
+
+.admin-section {
+  margin-bottom: 28px;
+}
+
+.admin-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(140deg, #1a1c1d, #141516);
+  overflow: hidden;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-panel-head h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.admin-panel-count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-table th {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.admin-table td.admin-price {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-table th.admin-table-action,
+.admin-table td.admin-table-action,
+.admin-table th.admin-table-price-col,
+.admin-table td.admin-table-price-col {
+  text-align: right;
+}
+
+.admin-table td.admin-muted {
+  color: var(--muted);
+}
+
+.admin-table a.admin-edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 11px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.admin-table a.admin-edit-link:hover {
+  border-color: var(--orange);
+  color: var(--orange-light);
+  background: #ff6b2212;
+}
+
+/* ---- Mobile: tables don't fit / scroll well at this width — stack each
+   row as its own labeled card instead. ---- */
+
+@media (max-width: 640px) {
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table,
+  .admin-table tbody {
+    display: block;
+  }
+
+  .admin-table tbody {
+    padding: 12px;
+  }
+
+  .admin-table tr {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+  }
+
+  .admin-table tr + tr {
+    margin-top: 10px;
+  }
+
+  .admin-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .admin-table td.admin-table-action {
+    justify-content: center;
+    padding: 12px 14px;
+  }
+
+  .admin-table a.admin-edit-link {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+  }
+}
+
+.admin-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(140deg, #1a1c1d, #141516);
+  padding: 24px;
+  max-width: 480px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.admin-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.admin-field input {
+  padding: 11px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.admin-field input:focus-visible {
+  outline: 1px solid var(--orange);
+  border-color: var(--orange);
+}
+
+.admin-field input[readonly] {
+  color: var(--muted);
+}
+
+.admin-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-field-row:last-of-type {
+  border-bottom: 0;
+}
+
+.admin-field-row span {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.admin-field-row input {
+  width: 140px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  text-align: right;
+  font-family: inherit;
+}
+
+.admin-save-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.admin-save-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.admin-save-note.is-error {
+  color: #ff8b6a;
+}
+
+.admin-form-error {
+  margin: -8px 0 16px;
+  font-size: 12px;
+  color: #ff8b6a;
+}
+
+.admin-login-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(140deg, #1a1c1d, #141516);
+  padding: 36px 32px;
+  text-align: center;
+}
+
+.admin-login-card h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 24px;
+}
+
+.admin-login-card .admin-field {
+  text-align: left;
+}
+
+.admin-login-card .primary-button {
+  margin-top: 6px;
+}

@@ -1,0 +1,111 @@
+/* First-visit onboarding splash: logo -> headline -> CTA -> main page. */
+
+.onboarding-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: radial-gradient(ellipse at 50% 40%, #1a1c1d, #0a0b0c 75%);
+  transition: opacity 0.5s ease;
+}
+
+.onboarding-splash.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.onboarding-logo img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  animation: onboarding-logo-in 0.8s ease both;
+  transition: transform 0.6s ease;
+}
+
+.onboarding-logo.is-settled img {
+  transform: scale(0.82);
+}
+
+.onboarding-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.onboarding-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  color: var(--text, #f2f3f3);
+  margin: 0;
+  animation: onboarding-rise 0.6s ease both;
+}
+
+.onboarding-subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 420px;
+  color: var(--muted, #93979b);
+  margin: 0;
+  animation: onboarding-rise 0.6s 0.12s ease both;
+}
+
+.onboarding-button {
+  margin-top: 8px;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange, #ff6b22);
+  color: #1a1407;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  animation: onboarding-rise 0.6s 0.26s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.onboarding-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(255, 107, 34, 0.25);
+}
+
+@keyframes onboarding-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes onboarding-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-splash,
+  .onboarding-logo img,
+  .onboarding-title,
+  .onboarding-subtitle,
+  .onboarding-button {
+    animation: none !important;
+    transition: none !important;
+  }
+}

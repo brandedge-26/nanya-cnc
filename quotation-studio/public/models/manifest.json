@@ -1,0 +1,142 @@
+[
+  {
+    "id": "nano-x8",
+    "meshes": 568,
+    "bytes": 1461524,
+    "profile": "nano-narrow",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Compact twin-window enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  },
+  {
+    "id": "nano-x10",
+    "meshes": 586,
+    "bytes": 1527204,
+    "profile": "nano-wide",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Wide compact enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  },
+  {
+    "id": "nv-855",
+    "meshes": 568,
+    "bytes": 1485632,
+    "profile": "nv-diagonal",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Deep reinforced enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  },
+  {
+    "id": "nv-1165",
+    "meshes": 569,
+    "bytes": 1493004,
+    "profile": "nv-cross",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Wide cross-braced enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  },
+  {
+    "id": "nv-1270",
+    "meshes": 657,
+    "bytes": 1558820,
+    "profile": "production-tall",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Flat-roof production enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  },
+  {
+    "id": "nv-1470",
+    "meshes": 718,
+    "bytes": 1597412,
+    "profile": "production-deep",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Deep ventilated production enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  },
+  {
+    "id": "nv-1670",
+    "meshes": 712,
+    "bytes": 1639500,
+    "profile": "production-extended",
+    "revision": "studio-03-arm-atc-2026-12-10",
+    "design": "Extended-bed production enclosure",
+    "parts": [
+      "base",
+      "enclosure",
+      "table",
+      "axes",
+      "spindle",
+      "toolchanger",
+      "control",
+      "conveyor",
+      "door-left",
+      "door-right"
+    ]
+  }
+]
