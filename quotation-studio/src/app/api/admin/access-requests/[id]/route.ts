@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { ADMIN_SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { decideAccessRequest } from "@/lib/accessRequests";
 import { sendAccessRequestDecisionEmail } from "@/lib/mailer";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const cookieStore = await cookies();
@@ -23,11 +24,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "Request not found." }, { status: 404 });
   }
 
-  const origin = new URL(request.url).origin;
   await sendAccessRequestDecisionEmail({
     email: updated.email,
     status,
-    studioUrl: `${origin}/`,
+    studioUrl: `${getSiteUrl(request)}/`,
   });
 
   return NextResponse.json({ ok: true, request: updated });

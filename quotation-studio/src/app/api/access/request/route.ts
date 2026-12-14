@@ -7,6 +7,7 @@ import {
 } from "@/lib/accessRequests";
 import { sendAccessRequestCreatedEmail } from "@/lib/mailer";
 import { COUNTRY_CODES } from "@/lib/countryCodes";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -48,12 +49,11 @@ export async function POST(request: Request) {
   const created = await createAccessRequest({ email, countryCode, countryName });
   await setAccessCookie(created.id);
 
-  const origin = new URL(request.url).origin;
   await sendAccessRequestCreatedEmail({
     email: created.email,
     countryCode: created.countryCode,
     countryName: created.countryName,
-    accessPanelUrl: `${origin}/admin/access-panel`,
+    accessPanelUrl: `${getSiteUrl(request)}/admin/access-panel`,
   });
 
   return NextResponse.json({ ok: true, status: created.status });
